@@ -1,0 +1,520 @@
+.cardContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  width: 100%;
+  animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.noData {
+  padding: 3rem;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  color: #64748b;
+  font-size: 1rem;
+}
+
+/* 1. Main Weather Section (Minimalist Glassmorphism) */
+.mainCard {
+  padding: 1.75rem 1.5rem;
+  background: rgba(17, 24, 39, 0.4);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+/* Very subtle weather glowing tints */
+.sunny .mainCard {
+  border-color: rgba(251, 146, 60, 0.15);
+  background: radial-gradient(circle at 100% 0%, rgba(251, 146, 60, 0.06) 0%, transparent 60%), rgba(17, 24, 39, 0.4);
+}
+
+.partly-cloudy .mainCard {
+  border-color: rgba(56, 189, 248, 0.15);
+  background: radial-gradient(circle at 100% 0%, rgba(56, 189, 248, 0.06) 0%, transparent 60%), rgba(17, 24, 39, 0.4);
+}
+
+.cloudy .mainCard {
+  border-color: rgba(148, 163, 184, 0.12);
+  background: radial-gradient(circle at 100% 0%, rgba(148, 163, 184, 0.04) 0%, transparent 60%), rgba(17, 24, 39, 0.4);
+}
+
+.rain .mainCard {
+  border-color: rgba(14, 116, 144, 0.15);
+  background: radial-gradient(circle at 100% 0%, rgba(14, 116, 144, 0.05) 0%, transparent 60%), rgba(17, 24, 39, 0.4);
+}
+
+.thunderstorm .mainCard {
+  border-color: rgba(124, 58, 237, 0.15);
+  background: radial-gradient(circle at 100% 0%, rgba(124, 58, 237, 0.06) 0%, transparent 60%), rgba(17, 24, 39, 0.4);
+}
+
+.mist .mainCard {
+  border-color: rgba(20, 184, 166, 0.12);
+  background: radial-gradient(circle at 100% 0%, rgba(20, 184, 166, 0.04) 0%, transparent 60%), rgba(17, 24, 39, 0.4);
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.25rem;
+}
+
+.titleArea {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.provinceBadge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #38bdf8;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.cityName {
+  font-size: 1.8rem;
+  font-weight: 800;
+  color: #ffffff;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.tempUnitDisplay {
+  padding: 0.3rem 0.6rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.cardBody {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.weatherVisual {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.conditionText {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #f8fafc;
+}
+
+.tempContainer {
+  display: flex;
+  align-items: flex-start;
+}
+
+.temperature {
+  font-size: 5.5rem;
+  font-weight: 800;
+  line-height: 0.85;
+  color: #ffffff;
+  letter-spacing: -0.04em;
+}
+
+.degreeSymbol {
+  font-size: 3rem;
+  font-weight: 300;
+  color: #38bdf8;
+}
+
+.weatherDescription {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  line-height: 1.5;
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* 2. Detailed Grid Tiles (Minimalist Flat look) */
+.detailsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.75rem;
+}
+
+.detailTile {
+  padding: 1rem;
+  background: rgba(17, 24, 39, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  transition: all 0.2s ease;
+}
+
+.detailTile:hover {
+  background: rgba(17, 24, 39, 0.4);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.fullWidthTile {
+  grid-column: span 2;
+}
+
+@media (max-width: 550px) {
+  .fullWidthTile {
+    grid-column: span 1;
+  }
+}
+
+.tileHeader {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tileIcon {
+  font-size: 1rem;
+}
+
+.tileTitle {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.tileValue {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.tileMeta {
+  font-size: 0.7rem;
+  color: #475569;
+}
+
+/* Custom Status Pills */
+.statusPill {
+  font-size: 0.65rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.aqiGreen, .uvGreen {
+  background: rgba(16, 185, 129, 0.06);
+  color: #34d399;
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.aqiYellow, .uvOrange {
+  background: rgba(245, 158, 11, 0.06);
+  color: #fbbf24;
+  border: 1px solid rgba(245, 158, 11, 0.15);
+}
+
+.aqiRed, .uvRed {
+  background: rgba(239, 68, 68, 0.06);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.15);
+}
+
+/* AQI Custom layout */
+.aqiContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.aqiPrimary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.aqiBarBackground {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 9999px;
+  overflow: hidden;
+}
+
+.aqiBarValue {
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.8s ease;
+}
+
+.aqiBarValue.aqiGreen { background: #10b981; }
+.aqiBarValue.aqiYellow { background: #f59e0b; }
+.aqiBarValue.aqiRed { background: #ef4444; }
+
+/* 3. Hourly Forecast Section */
+.hourlyContainer {
+  padding: 1.25rem;
+  background: rgba(17, 24, 39, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+}
+
+.sectionTitle {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b;
+  margin: 0 0 1rem 0;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hourlyList {
+  display: flex;
+  gap: 0.6rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+}
+
+.hourlyList::-webkit-scrollbar {
+  height: 3px;
+}
+
+.hourlyList::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+
+.hourlyItem {
+  min-width: 72px;
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.4rem;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.hourlyItem:hover {
+  background: rgba(255, 255, 255, 0.03);
+  border-color: rgba(255, 255, 255, 0.06);
+}
+
+.hourlyTime {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #475569;
+}
+
+.hourlyTemp {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hourlyCond {
+  font-size: 0.6rem;
+  font-weight: 500;
+  color: #64748b;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+}
+
+/* 4. Daily Forecast Section */
+.forecastContainer {
+  padding: 1.25rem;
+  background: rgba(17, 24, 39, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 18px;
+}
+
+.forecastList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.forecastItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.65rem 1rem;
+  background: rgba(255, 255, 255, 0.01);
+  border: 1px solid rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  transition: all 0.15s ease;
+}
+
+.forecastItem:hover {
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.forecastDay {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #cbd5e1;
+  width: 72px;
+}
+
+.forecastMid {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex: 1;
+  padding-left: 0.5rem;
+}
+
+.forecastCondition {
+  font-size: 0.75rem;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.forecastTempRange {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.minTemp {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.maxTemp {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tempRangeBar {
+  width: 44px;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+
+/* 5. Pure CSS Keyframe Animations for Weather SVGs */
+.iconSunny {
+  filter: drop-shadow(0 0 10px rgba(250, 204, 21, 0.2));
+}
+
+.sunBody {
+  animation: scalePulse 4s infinite ease-in-out;
+}
+
+@keyframes scalePulse {
+  0%, 100% { transform: scale(1); transform-origin: 12px 12px; }
+  50% { transform: scale(1.03); transform-origin: 12px 12px; }
+}
+
+.sunRays {
+  animation: spinRays 40s infinite linear;
+  transform-origin: 12px 12px;
+}
+
+@keyframes spinRays {
+  to { transform: rotate(360deg); }
+}
+
+.sunBehind {
+  animation: scalePulse 4s infinite ease-in-out;
+  transform-origin: 15px 9px;
+}
+
+.sunBehindRays {
+  animation: spinRays 45s infinite linear;
+  transform-origin: 15px 9px;
+}
+
+.cloudFront {
+  animation: driftFront 6s infinite ease-in-out;
+}
+
+@keyframes driftFront {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(1px, -0.5px); }
+}
+
+.cloudBack {
+  animation: driftBack 7s infinite ease-in-out;
+}
+
+@keyframes driftBack {
+  0%, 100% { transform: translate(0, 0); }
+  50% { transform: translate(-1px, 0); }
+}
+
+.rainDrops {
+  stroke-dasharray: 3 3;
+  animation: drip 1.5s infinite linear;
+}
+
+@keyframes drip {
+  to { stroke-dashoffset: -6; }
+}
+
+.lightning {
+  animation: lightningStrike 3s infinite ease-in-out;
+}
+
+@keyframes lightningStrike {
+  0%, 100%, 8%, 10%, 90%, 92% { opacity: 0; }
+  9%, 91% { opacity: 1; }
+}
+
+.mistLines {
+  animation: waveMist 5s infinite ease-in-out;
+}
+
+@keyframes waveMist {
+  0%, 100% { transform: translateX(0); opacity: 0.5; }
+  50% { transform: translateX(2px); opacity: 0.8; }
+}
+
+@media (max-width: 640px) {
+  .mainCard {
+    padding: 1.25rem;
+  }
+  
+  .cityName {
+    font-size: 1.5rem;
+  }
+  
+  .temperature {
+    font-size: 4rem;
+  }
+}
